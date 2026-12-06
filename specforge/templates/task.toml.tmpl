@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "specforge/$slug"
+description = "$description"
+authors = [{ name = "$author" }]
+keywords = [$keywords]
+
+[metadata]
+base_commit = "$base_commit"
+repository = "$repo_url"
+repo_tag = "$repo_tag"
+license = "$license"
+category = "feature-development"
+subsystem = "$subsystem"
+difficulty = "$difficulty"
+generator = "specforge $version"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

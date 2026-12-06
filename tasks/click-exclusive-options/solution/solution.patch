@@ -1,0 +1,72 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..be1616c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_exclusive_groups(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1397,6 +1399,33 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_exclusive_groups(self, ctx: Context) -> None:
++        """Fail if two options of the same ``exclusive_group`` were both
++        given on the command line."""
++        if ctx.resilient_parsing:
++            return
++
++        seen: dict[str, Option] = {}
++
++        for param in self.get_params(ctx):
++            group = getattr(param, "exclusive_group", None)
++
++            if group is None or not isinstance(param, Option) or param.name is None:
++                continue
++
++            if ctx.get_parameter_source(param.name) is not ParameterSource.COMMANDLINE:
++                continue
++
++            first = seen.setdefault(group, param)
++
++            if first is not param:
++                raise UsageError(
++                    _("Options {first!r} and {second!r} are mutually exclusive.").format(
++                        first=first.opts[0], second=param.opts[0]
++                    ),
++                    ctx=ctx,
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2999,6 +3028,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        exclusive_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3040,16 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        if exclusive_group is not None and (
++            not isinstance(exclusive_group, str) or not exclusive_group
++        ):
++            raise TypeError("'exclusive_group' must be a non-empty string or None.")
++
++        #: Name of the mutually exclusive group this option belongs to, or
++        #: ``None``. At most one option of a group may be given on the
++        #: command line.
++        self.exclusive_group = exclusive_group
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

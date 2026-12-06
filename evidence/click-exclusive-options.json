@@ -1,0 +1,25 @@
+{
+  "slug": "click-exclusive-options",
+  "created": "2026-12-06 06:38:00",
+  "schema_check": "ok",
+  "local_validation": {
+    "mode": "local",
+    "nop": 0.0,
+    "oracle": 1.0,
+    "ok": true
+  },
+  "mutation": {
+    "mutants_total": 19,
+    "valid": 19,
+    "killed": 19,
+    "survived": 0,
+    "invalid": 0,
+    "score": 1.0,
+    "survivors": []
+  },
+  "tests": {
+    "fail_to_pass": 25,
+    "pass_to_pass": 2410
+  },
+  "accepted": true
+}

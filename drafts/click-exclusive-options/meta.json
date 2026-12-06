@@ -1,0 +1,8 @@
+{
+  "slug": "click-exclusive-options",
+  "title": "Mutually exclusive option groups",
+  "subsystem": "parser",
+  "summary": "Add an exclusive_group argument to click.Option so that at most one option of a group may be given on the command line.",
+  "difficulty": "medium",
+  "keywords": ["options", "validation", "usage-error"]
+}

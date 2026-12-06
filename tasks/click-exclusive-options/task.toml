@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "specforge/click-exclusive-options"
+description = "Add an exclusive_group argument to click.Option so that at most one option of a group may be given on the command line."
+authors = [{ name = "SpecForge" }]
+keywords = ["click", "feature", "options", "validation", "usage-error"]
+
+[metadata]
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+repository = "https://github.com/pallets/click"
+repo_tag = "8.5.1"
+license = "BSD-3-Clause"
+category = "feature-development"
+subsystem = "parser"
+difficulty = "medium"
+generator = "specforge 0.1.0"
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
